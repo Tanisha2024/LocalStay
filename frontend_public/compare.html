@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Compare LocalStay properties, rooms, amenities and prices with AI assistance."
+    >
+
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="comparison.css?v=1">
+
+    <title>Compare Stays | LocalStay</title>
+</head>
+
+<body>
+
+    <!-- WEBSITE NAVIGATION -->
+
+    <header class="site-header" id="top">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+
+            <a href="index.html#stays">Explore stays</a>
+
+            <a href="staymatch.html">StayMatch AI</a>
+
+            <a href="compare.html" aria-current="page">
+                Compare stays
+            </a>
+
+            <a href="index.html#why-localstay">
+                Why LocalStay
+            </a>
+
+            <a href="concierge.html">AI Concierge</a>
+
+        </nav>
+
+        <a class="nav-cta" href="index.html#stays">
+            Find a stay
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- PROPERTY SELECTION -->
+
+        <section
+            class="comparison-section"
+            id="property-comparison"
+            aria-labelledby="comparison-title"
+        >
+
+            <div class="comparison-heading">
+
+                <p class="eyebrow">
+                    ✦ MAKE A THOUGHTFUL CHOICE
+                </p>
+
+                <h2 id="comparison-title">
+                    Compare stays before you decide.
+                </h2>
+
+                <p>
+                    Shortlist two or three properties and let LocalStay
+                    help you understand their differences.
+                </p>
+
+            </div>
+
+
+            <form id="comparison-form">
+
+                <fieldset class="comparison-property-fieldset">
+
+                    <legend>
+                        Select 2 or 3 properties to compare
+                    </legend>
+
+                    <p class="comparison-helper">
+                        Choose properties from our approved listings.
+                    </p>
+
+                    <div
+                        id="comparison-property-options"
+                        class="comparison-property-options"
+                    >
+                        <p>Loading available properties...</p>
+                    </div>
+
+                    <p
+                        id="comparison-selection-count"
+                        class="comparison-selection-count"
+                        aria-live="polite"
+                    >
+                        Select at least 2 properties.
+                    </p>
+
+                </fieldset>
+
+
+                <div class="comparison-preferences">
+
+                    <label for="comparison-preferences-input">
+                        What matters most to you? (Optional)
+                    </label>
+
+                    <textarea
+                        id="comparison-preferences-input"
+                        name="preferences"
+                        rows="3"
+                        maxlength="1000"
+                        placeholder="Example: I am travelling with 2 guests. I prefer a peaceful stay with a swimming pool, garden and moderate nightly prices."
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="comparison-submit"
+                    class="comparison-submit"
+                    disabled
+                >
+                    ✦ Compare selected stays
+                </button>
+
+            </form>
+
+
+            <p
+                id="comparison-message"
+                class="comparison-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+
+        <!-- COMPARISON RESULTS -->
+
+        <section
+            id="comparison-results"
+            class="comparison-results"
+            hidden
+            aria-labelledby="comparison-results-title"
+        >
+
+            <div class="comparison-results-heading">
+
+                <p class="eyebrow">
+                    YOUR LOCALSTAY COMPARISON
+                </p>
+
+                <h2 id="comparison-results-title">
+                    Understand your options.
+                </h2>
+
+                <p id="comparison-results-summary"></p>
+
+            </div>
+
+
+            <!-- AI RECOMMENDATION -->
+
+            <div
+                id="comparison-ai-analysis"
+                class="comparison-ai-analysis"
+            ></div>
+
+
+            <!-- FACTUAL PROPERTY CARDS -->
+
+            <div
+                id="comparison-property-grid"
+                class="comparison-property-grid"
+            ></div>
+
+
+            <p class="comparison-disclaimer">
+                Property details and prices are based on LocalStay
+                database records. Availability must be checked separately.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- WEBSITE FOOTER -->
+
+    <footer class="site-footer">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <p>Find your place away from home.</p>
+
+        <p class="copyright">
+            © 2026 LocalStay. Demo project for educational purposes.
+        </p>
+
+    </footer>
+
+
+    <!-- COMPARISON JAVASCRIPT -->
+
+    <script src="comparison.js" defer></script>
+
+</body>
+
+</html>

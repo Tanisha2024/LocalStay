@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Find your ideal accommodation with LocalStay StayMatch AI."
+    >
+
+    <link rel="stylesheet" href="styles.css?v=3">
+
+    <title>StayMatch AI | LocalStay</title>
+</head>
+
+<body>
+
+    <!-- WEBSITE NAVIGATION -->
+
+    <header class="site-header" id="top">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+
+            <a href="index.html#stays">Explore stays</a>
+
+            <a href="staymatch.html" aria-current="page">
+                StayMatch AI
+            </a>
+
+            <a href="compare.html">Compare stays</a>
+
+            <a href="index.html#why-localstay">
+                Why LocalStay
+            </a>
+
+            <a href="concierge.html">AI Concierge</a>
+
+        </nav>
+
+        <a class="nav-cta" href="index.html#stays">
+            Find a stay
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- STAYMATCH AI INTRODUCTION -->
+
+        <section class="hero" aria-labelledby="staymatch-page-title">
+
+            <p class="eyebrow">
+                YOUR PERSONAL AI STAY FINDER
+            </p>
+
+            <h1 id="staymatch-page-title">
+                Let AI find your
+                <span>perfect stay.</span>
+            </h1>
+
+            <p class="hero-description">
+                Describe your ideal getaway in your own words.
+                StayMatch understands your preferences and
+                finds properties that match your needs.
+            </p>
+
+
+            <!-- STAYMATCH SEARCH FORM -->
+
+            <section
+                class="staymatch-panel"
+                aria-labelledby="staymatch-title"
+            >
+
+                <div class="staymatch-heading">
+
+                    <span class="staymatch-label">
+                        ✦ POWERED BY LOCALSTAY AI
+                    </span>
+
+                    <h2 id="staymatch-title">
+                        Where would you love to stay?
+                    </h2>
+
+                    <p>
+                        Tell us about your destination, budget,
+                        preferred amenities and the kind of
+                        experience you are looking for.
+                    </p>
+
+                </div>
+
+
+                <form id="staymatch-form">
+
+                    <div class="staymatch-query-field">
+
+                        <label for="staymatch-query">
+                            Describe your ideal stay
+                        </label>
+
+                        <textarea
+                            id="staymatch-query"
+                            name="query"
+                            rows="4"
+                            minlength="8"
+                            maxlength="1200"
+                            required
+                            placeholder="Example: Find a peaceful villa in Goa for 2 guests, under ₹5,000 per night, with a private pool and garden."
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="staymatch-options">
+
+                        <div class="staymatch-field">
+
+                            <label for="staymatch-check-in">
+                                Check-in
+                            </label>
+
+                            <input
+                                type="date"
+                                id="staymatch-check-in"
+                                name="check_in"
+                            >
+
+                        </div>
+
+
+                        <div class="staymatch-field">
+
+                            <label for="staymatch-check-out">
+                                Check-out
+                            </label>
+
+                            <input
+                                type="date"
+                                id="staymatch-check-out"
+                                name="check_out"
+                            >
+
+                        </div>
+
+
+                        <div class="staymatch-field">
+
+                            <label for="staymatch-guests">
+                                Guests
+                            </label>
+
+                            <select
+                                id="staymatch-guests"
+                                name="guests"
+                            >
+
+                                <option value="1">1 guest</option>
+                                <option value="2" selected>2 guests</option>
+                                <option value="3">3 guests</option>
+                                <option value="4">4 guests</option>
+                                <option value="5">5 guests</option>
+                                <option value="6">6 guests</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        id="staymatch-submit"
+                        class="staymatch-submit"
+                    >
+                        ✦ Find my perfect stay
+                    </button>
+
+                </form>
+
+
+                <p
+                    id="staymatch-message"
+                    class="staymatch-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </section>
+
+        </section>
+
+
+        <!-- STAYMATCH RECOMMENDATIONS -->
+
+        <section
+            id="staymatch-results-section"
+            class="staymatch-results"
+            hidden
+            aria-labelledby="staymatch-results-title"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        PERSONALIZED FOR YOUR JOURNEY
+                    </p>
+
+                    <h2 id="staymatch-results-title">
+                        Your recommended stays.
+                    </h2>
+
+                    <p id="staymatch-summary"></p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="staymatch-results-grid"
+                class="staymatch-results-grid"
+            >
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- WEBSITE FOOTER -->
+
+    <footer class="site-footer">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <p>Find your place away from home.</p>
+
+        <p class="copyright">
+            © 2026 LocalStay. Demo project for educational purposes.
+        </p>
+
+    </footer>
+
+
+    <!-- STAYMATCH JAVASCRIPT -->
+
+    <script src="staymatch.js" defer></script>
+
+</body>
+
+</html>

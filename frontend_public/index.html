@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <meta name ="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="'Discover thoughtful stays for your next getaway with LocalStay,">
+    <title>LocalStay | Find your place away from home</title>
+</head>
+<body>
+    <!--1.Website navigation-->
+    <header class="site-header" id="top">
+        <a class="brand" href="#top">LocalStay<span>.</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html#stays">Explore stays</a>
+            <a href="staymatch.html">StayMatch AI</a>
+            <a href="compare.html">Compare stays</a>
+            <a href="index.html#why-localstay">Why LocalStay</a>
+            <a href="concierge.html">AI Concierge</a>
+        </nav>
+        <a class="nav-cta" href ='index.html#stays'>Find a stay</a>
+    </header>
+    <!---2.main hero section-->
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <p class="eyebrow">A LITTLE CLOSER TO YOUR NEXT ADVENTURE</p>
+            <h1 id='hero-title'>
+                Find you place
+                <span>away from home.</span>
+            </h1>
+            <p class="hero-description">
+                thoughtfully chosen stays for slow mornings,
+                spontaneous trips and unforgettable memories.
+            </p>
+    <!--3.property search form-->
+            <form class="search-bar" id="stay-search-form">
+                <div class="search-field">
+                    <label for="destination">Where</label>
+                    <input
+                    type="text"
+                    id="destination"
+                    name="destination"
+                    placeholder="Try Goa, Jaipur, Manali"
+                    >
+                </div>
+                <div class="search-field">
+                    <label for="check-in">Check in</label>
+                    <input type="date" id="check-in" name="check_in">
+                </div>
+                <div class="search-field">
+                    <label for="check-out">Check out</label>
+                    <input type="date"id='check-out'name='check_out'>
+                </div>
+                <div class="search-field">
+                    <label for="guests">Guests</label>
+                    <select id="guests" name="guests">
+                        <option value="1">1 guest</option>
+                        <option value="2" selected>2 guests</option>
+                        <option value="3">3 guests</option>
+                        <option value="4">4 guests</option>
+                        <option value="5">5 guests</option>
+                        <option value="6">6+ guests</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label for="max-price">Max price / night</label>
+                    <select id="max-price" name="max_price">
+                        <option value="0" selected>Any budget</option>
+                        <option value="2500">₹2,500</option>
+                        <option value="3500">₹3,500</option>
+                        <option value="5000">₹5,000</option>
+                        <option value="10000">₹10,000</option>
+                    </select>
+                </div>
+                <button type="submit" class="search-button">
+                    Search stays
+                </button>
+            </form>
+    
+
+
+            <p class="hero-note">
+                <span>✦</span>Unique stays.Thoughtful journeys.
+            </p>
+        </section>
+
+        <!--4.Featured property listings-->
+        <section class="featured-stays" id='stays'>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR NEXT GETAWAY</p>
+                    <h2>Stays worth staying for.</h2>
+                </div>
+                <div class="section-actions">
+                    <p class="section-description">
+                        A few lovely places to start planning your escape.
+                    </p>
+                <div class="sort-control">
+                    <label for="sort-by">Sort by:</label>
+                    <select id="sort-by" name="sort_by">
+                        <option value="recommended">Recommended</option>
+                        <option value="price-low-high">Price:Low to high</option>
+                        <option value="price-high-low">Price:High to low</option>
+                    </select>
+                </div>
+                </div>
+            </div>
+            <div class="property-grid">
+                <!--Property card 1-->
+                <article class="property-card" data-max-guests="4" data-price="3200">
+                    <img
+                    src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80"
+                    alt="Cozy wooden cabin surrounded by nature"
+                    >
+                    <div class="property-info">
+                        <p class="property-location">Manali,Himachal Pradesh</p>
+                        <h3>The Fernwood Cabin</h3>
+                        <p class="property-type">Mountain hideaway</p>
+                        <p class="property-capacity">Up to 4 guests</p>
+                        <div class="property-bottom">
+                            <span class="rating">★ 4.92</span>
+                            <p><strong>₹3,200</strong>/ night</p>
+                            <a class="view-details" href="property.html?id=fernwood">
+                                View details 
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <!--property card2----->
+                <article class="property-card" data-max-guests="6" data-price="4800">
+                    <img
+                    src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w="
+                    alt="Modern holiday villa with a swimming pool"
+                    >
+                    <div class="property-info">
+                        <p class="property-location">Assagao,Goa</p>
+                        <h3>Casa Sol</h3>
+                        <p class="property-type">Private pool villa</p>
+                        <p class="property-capacity">Up to 6 guests</p>
+                        <div class="property-bottom">
+                            <span class="rating">★ 4.89</span>
+                            <p><strong>₹4,800</strong> / night</p>
+                            <a class="view-details" href="property.html?id=casa-sol">
+                                    View details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <!--property card3-->
+                <article class="property-card" data-max-guests="3" data-price="2400">
+                    <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format"
+                    alt="Beautiful modern holiday home with elegant interiors"
+                    >
+                    <div class="property-info">
+                        <p class="property-location">Jaipur,Rajasthan</p>
+                        <h3>The Pink Courtyard</h3>
+                        <p class="property-type">Boutique stay</p>
+                        <p class="property-capacity">Up to 3 guests</p>
+                        <div class="property-bottom">
+                            <span class="rating">★ 4.96</span>
+                            <p><strong>₹2,400</strong> / night</p>
+                            <a class="view-details" href="property.html?id=pink-courtyard">
+                                View details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <!--property card 4-->
+                <article class="property-card" data-max-guests="6" data-price="3600">
+                    <img
+                    src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80"
+                    alt="Relaxing resort with a pool and outdoor seating"
+                    >
+                    <div class="property-info">
+                        <p class="property-location">Udaipur,Rajasthan</p>
+                        <h3>Lakeview Retreat</h3>
+                        <p class="property-type">Peaceful resort</p>
+                        <p class="property-capacity">Up to 6 guests</p>
+                        <div class="property-bottom">
+                            <span class="rating">★ 4.87</span>
+                            <p><strong>₹3,600</strong> / night</p>
+                            <a class="view-details" href="property.html?id=lakeview">
+                            View details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="why-localstay" id="why-localstay">
+            <p class="eyebrow">THE LOCALSTAY DIFFERENCE</p>
+            <h2>More than just a place to sleep.</h2>
+            
+<div class="benefits-grid">
+
+    <article class="benefit">
+        <h3>TruePrice Transparency</h3>
+        <p>
+            Understand your nightly rates and listed fees.
+            See your estimated total stay price before booking.
+        </p>
+    </article>
+
+    <article class="benefit">
+        <h3>StayTrust Verification</h3>
+        <p>
+            Property and owner information goes through a
+            documented review process, with evidence reviewed
+            by LocalStay administrators.
+        </p>
+    </article>
+
+    <article class="benefit">
+        <h3>Independent Host Stays</h3>
+        <p>
+            Discover distinctive accommodations from independent
+            property owners and explore stays beyond conventional hotels.
+        </p>
+    </article>
+
+</div>
+
+        </section>
+        <!--website footer-->
+        <footer class="site-footer">
+            <a class="brand" href="#top">LocalStay<span>.</span></a>
+            <p>Find your place away from home</p>
+            <p class="copyright">
+                 © 2026 LocalStay. Demo project for educational purposes.
+            </p>
+        </footer>
+
+    </main>
+<script src="app.js" defer></script>
+</body>
+</html>

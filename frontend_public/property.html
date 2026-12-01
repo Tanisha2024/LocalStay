@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore property details on LocalStay.">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <title>Property Details | LocalStay</title>
+</head>
+
+<body>
+
+    <!-- Website header -->
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html#stays">Explore stays</a>
+            <a href="index.html#why-localstay">Why LocalStay</a>
+        </nav>
+
+        <a class="nav-cta" href="index.html#stays">
+            Back to stays
+        </a>
+
+    </header>
+
+
+    <!-- Main property details -->
+    <main class="details-page" id="property-details">
+
+        <a class="back-link" href="index.html#stays">
+            ← Back to all stays
+        </a>
+
+        <!-- Main property information -->
+        <section class="details-layout">
+
+            <div class="details-image-wrap">
+                <img
+                    id="property-image"
+                    src=""
+                    alt="Selected property"
+                >
+            </div>
+
+            <div class="details-content">
+
+                <p
+                    class="property-location"
+                    id="property-location">
+                </p>
+
+                <h1 id="property-name">
+                    Loading property...
+                </h1>
+
+                <p
+                    class="property-type"
+                    id="property-type">
+                </p>
+
+                <p
+                    class="details-description"
+                    id="property-description">
+                </p>
+
+                <div class="details-meta">
+
+                    <div>
+                        <p>Price per night</p>
+                        <strong id="property-price"></strong>
+                    </div>
+
+                    <div>
+                        <p>Guest capacity</p>
+                        <strong id="property-capacity"></strong>
+                    </div>
+
+                    <div>
+                        <p>Guest rating</p>
+                        <strong id="property-rating"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        
+<!-- ========================================
+     TRUEPRICE: TRANSPARENT PRICE BREAKDOWN
+     ======================================== -->
+
+<section class="trueprice-section">
+
+    <p class="eyebrow">NO HIDDEN SURPRISES</p>
+
+    <h2>Know your price before you book.</h2>
+
+    <div class="trueprice-layout">
+
+        <div class="trueprice-dates">
+
+            <h3>Your stay</h3>
+
+            <div class="trueprice-date-field">
+                <label for="trueprice-check-in">Check-in</label>
+                <input type="date" id="trueprice-check-in">
+            </div>
+
+            <div class="trueprice-date-field">
+                <label for="trueprice-check-out">Check-out</label>
+                <input type="date" id="trueprice-check-out">
+            </div>
+
+            <p id="trueprice-message">
+                Select your dates to calculate your total stay price.
+            </p>
+
+        </div>
+
+        <div class="trueprice-breakdown">
+
+            <h3>Price breakdown</h3>
+
+            <div class="trueprice-row">
+                <span>Price per night</span>
+                <strong id="trueprice-nightly">—</strong>
+            </div>
+
+            <div class="trueprice-row">
+                <span>Number of nights</span>
+                <strong id="trueprice-nights">—</strong>
+            </div>
+
+            <div class="trueprice-row">
+                <span>Accommodation subtotal</span>
+                <strong id="trueprice-subtotal">—</strong>
+            </div>
+
+            <div class="trueprice-row">
+                <span>Cleaning fee</span>
+                <strong id="trueprice-cleaning">—</strong>
+            </div>
+
+            <div class="trueprice-row">
+                <span>Platform fee</span>
+                <strong id="trueprice-platform">—</strong>
+            </div>
+
+            <div class="trueprice-row trueprice-total">
+                <span>Total accommodation price</span>
+                <strong id="trueprice-total">—</strong>
+            </div>
+
+        </div>
+
+        <p class="trueprice-note">
+            Price estimate only. Applicable taxes are not included.
+            Property availability must be confirmed separately.
+        </p>
+
+    </div>
+
+    <!-- ROOM AVAILABILITY -->
+
+    <div class="availability-section">
+
+        <h3>Check room availability</h3>
+
+        <div class="availability-guests">
+
+            <label for="availability-guests">
+                Number of guests
+            </label>
+
+            <input
+                type="number"
+                id="availability-guests"
+                min="1"
+                value="1"
+            >
+
+        </div>
+
+        <button
+            type="button"
+            id="check-availability-btn"
+            disabled
+        >
+        Check Availability
+        </button>
+
+        <p
+            id="availability-message"
+            role="status"
+            aria-live="polite"
+        >
+            Select your dates and guests to check available rooms.
+        </p>
+
+        <div id="available-rooms"></div>
+
+    </div>
+
+</section>
+
+
+        <!-- Property amenities -->
+        <section class="amenities-section">
+
+            <p class="eyebrow">YOUR COMFORT MATTERS</p>
+
+            <h2>What this stay offers</h2>
+
+            <ul id="amenities-list" class="amenities-grid">
+            </ul>
+
+        </section>
+
+    </main>
+
+
+    <!-- Website footer -->
+    <footer class="site-footer">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <p>Find your place away from home.</p>
+
+        <p class="copyright">
+            © 2026 LocalStay. Demo project for educational purposes.
+        </p>
+
+    </footer>
+
+
+    <!-- Property details JavaScript -->
+    <script src="property-details.js" defer></script>
+
+</body>
+</html>

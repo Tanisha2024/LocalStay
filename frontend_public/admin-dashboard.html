@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | LocalStay</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <a href="index.html" class="brand">
+            LocalStay<span>.</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Explore stays</a>
+            <a href="host-dashboard.html">Host dashboard</a>
+        </nav>
+
+        <button id="admin-logout" class="nav-cta" hidden>
+            Logout
+        </button>
+
+    </header>
+
+
+    <main class="admin-page">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="admin-heading">
+
+            <p class="eyebrow">LOCALSTAY CONTROL CENTRE</p>
+
+            <h1>Admin Dashboard.</h1>
+
+            <p>
+                Review property listings, verify hosts and maintain
+                trust across the LocalStay marketplace.
+            </p>
+
+        </section>
+
+
+        <!-- ADMIN LOGIN -->
+
+        <section id="admin-login-panel" class="admin-panel">
+
+            <h2>Administrator login</h2>
+
+            <p class="admin-help">
+                Sign in using your authorized administrator account.
+            </p>
+
+            <form id="admin-login-form">
+
+                <div class="admin-field">
+
+                    <label for="admin-email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="admin-email"
+                        required
+                        autocomplete="username"
+                        placeholder="Admin email"
+                    >
+
+                </div>
+
+                <div class="admin-field">
+
+                    <label for="admin-password">Password</label>
+
+                    <input
+                        type="password"
+                        id="admin-password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="Admin password"
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="admin-login-button"
+                    class="admin-primary-button"
+                >
+                    Log in as Admin
+                </button>
+
+            </form>
+
+            <p id="admin-login-message"
+               class="admin-message"
+               role="status">
+            </p>
+
+        </section>
+
+
+        <!-- ADMIN DASHBOARD -->
+
+        <section id="admin-dashboard" hidden>
+
+            <div class="admin-welcome">
+
+                <div>
+                    <p class="eyebrow">ADMINISTRATION</p>
+
+                    <h2 id="admin-welcome-name">
+                        Welcome, Admin
+                    </h2>
+
+                    <p id="admin-account-email" class="admin-help"></p>
+                </div>
+
+                <button
+                    type="button"
+                    id="refresh-properties"
+                    class="admin-secondary-button"
+                >
+                    Refresh listings
+                </button>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+
+            <section class="admin-stats-grid">
+
+                <article class="admin-stat-card">
+
+                    <p>Total properties</p>
+
+                    <strong id="total-properties">0</strong>
+
+                </article>
+
+                <article class="admin-stat-card">
+
+                    <p>Pending review</p>
+
+                    <strong id="pending-properties">0</strong>
+
+                </article>
+
+                <article class="admin-stat-card">
+
+                    <p>Approved listings</p>
+
+                    <strong id="approved-properties">0</strong>
+
+                </article>
+
+                <article class="admin-stat-card">
+
+                    <p>Rejected listings</p>
+
+                    <strong id="rejected-properties">0</strong>
+
+                </article>
+
+            </section>
+
+
+            <!-- PROPERTY REVIEW -->
+
+            <section class="admin-panel">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <p class="eyebrow">STAYTRUST</p>
+                        <h2>Property review queue</h2>
+                    </div>
+
+                </div>
+
+                <div class="admin-filter-row">
+
+                    <label for="listing-filter">
+                        Filter listings
+                    </label>
+
+                    <select id="listing-filter">
+
+                        <option value="">All properties</option>
+
+                        <option value="pending">Pending</option>
+
+                        <option value="approved">Approved</option>
+
+                        <option value="rejected">Rejected</option>
+
+                        <option value="draft">Draft</option>
+
+                    </select>
+
+                </div>
+
+
+                <div id="admin-properties-list"
+                     class="admin-properties-grid">
+
+                    <p>Loading property listings...</p>
+
+                </div>
+
+
+                <p id="admin-properties-message"
+                   class="admin-message"
+                   role="status">
+                </p>
+
+<!-- ========================================
+     ADMIN USER MANAGEMENT
+     ======================================== -->
+
+<section class="admin-panel">
+
+    <div class="admin-section-heading">
+
+        <div>
+            <p class="eyebrow">PLATFORM ACCOUNTS</p>
+            <h2>User Management</h2>
+            <p class="admin-help">
+                Manage registered guests, property owners and administrators.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- USER SUMMARY -->
+
+    <div class="admin-user-stats">
+
+        <article class="admin-stat-card">
+            <p>Total users</p>
+            <strong id="user-total-count">0</strong>
+        </article>
+
+        <article class="admin-stat-card">
+            <p>Guests</p>
+            <strong id="user-guest-count">0</strong>
+        </article>
+
+        <article class="admin-stat-card">
+            <p>Property owners</p>
+            <strong id="user-owner-count">0</strong>
+        </article>
+
+        <article class="admin-stat-card">
+            <p>Administrators</p>
+            <strong id="user-admin-count">0</strong>
+        </article>
+
+    </div>
+
+
+    <!-- USER FILTERS -->
+
+    <div class="admin-user-filters">
+
+        <div>
+            <label for="user-role-filter">Filter by role</label>
+
+            <select id="user-role-filter">
+                <option value="">All roles</option>
+                <option value="guest">Guests</option>
+                <option value="owner">Property owners</option>
+                <option value="admin">Administrators</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="user-status-filter">Filter by status</label>
+
+            <select id="user-status-filter">
+                <option value="">All accounts</option>
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+        </div>
+
+        <button
+            type="button"
+            id="refresh-users"
+            class="admin-secondary-button"
+        >
+            Refresh users
+        </button>
+
+    </div>
+
+
+    <!-- USER LIST -->
+
+    <div
+        id="admin-users-list"
+        class="admin-users-grid"
+    >
+        <p>Loading user accounts...</p>
+    </div>
+
+    <p
+        id="admin-users-message"
+        class="admin-message"
+        role="status"
+    ></p>
+
+</section>
+
+<!-- ========================================
+     STAYTRUST EVIDENCE REVIEW
+     ======================================== -->
+
+<section class="admin-panel">
+
+    <div class="admin-section-heading">
+        <div>
+            <p class="eyebrow">PROPERTY VERIFICATION</p>
+            <h2>StayTrust Evidence Review</h2>
+            <p class="admin-help">
+                Inspect submitted evidence and record verification decisions.
+            </p>
+        </div>
+    </div>
+
+    <div class="admin-user-stats">
+
+        <article class="admin-stat-card">
+            <p>Total evidence</p>
+            <strong id="evidence-total-count">0</strong>
+        </article>
+
+        <article class="admin-stat-card">
+            <p>Pending</p>
+            <strong id="evidence-pending-count">0</strong>
+        </article>
+
+        <article class="admin-stat-card">
+            <p>Verified</p>
+            <strong id="evidence-verified-count">0</strong>
+        </article>
+
+        <article class="admin-stat-card">
+            <p>Rejected</p>
+            <strong id="evidence-rejected-count">0</strong>
+        </article>
+
+    </div>
+
+    <div class="admin-user-filters">
+
+        <div>
+            <label for="evidence-status-filter">Review status</label>
+
+            <select id="evidence-status-filter">
+                <option value="">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="verified">Verified</option>
+                <option value="rejected">Rejected</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="evidence-type-filter">Evidence category</label>
+
+            <select id="evidence-type-filter">
+                <option value="">All categories</option>
+                <option value="owner_identity">Owner identity</option>
+                <option value="contact">Contact</option>
+                <option value="address">Property address</option>
+                <option value="property_photo">Property photo</option>
+            </select>
+        </div>
+
+        <button
+            type="button"
+            id="refresh-evidence"
+            class="admin-secondary-button"
+        >
+            Refresh evidence
+        </button>
+
+    </div>
+
+    <div
+        id="admin-evidence-list"
+        class="admin-evidence-grid"
+    >
+        <p>Loading submitted evidence...</p>
+    </div>
+
+    <p
+        id="admin-evidence-message"
+        class="admin-message"
+        role="status"
+    ></p>
+
+</section>
+
+
+
+<!-- ========================================
+     LOCALSTAY AI BUSINESS INTELLIGENCE
+     ======================================== -->
+
+<section class="admin-panel" id="admin-bi-section">
+
+    <div class="admin-section-heading">
+        <div>
+            <p class="eyebrow">AI BUSINESS ANALYTICS</p>
+            <h2>LocalStay Business Intelligence</h2>
+            <p class="admin-help">
+                Ask questions about bookings, properties, destinations,
+                hosts and StayTrust verification using actual marketplace data.
+            </p>
+        </div>
+    </div>
+
+    <form id="bi-question-form" class="admin-bi-form">
+
+        <label for="bi-question">
+            Ask your business question
+        </label>
+
+        <textarea
+            id="bi-question"
+            name="question"
+            rows="3"
+            minlength="3"
+            maxlength="500"
+            placeholder="Example: Which cities have the most confirmed bookings?"
+            required
+        ></textarea>
+
+        <div class="admin-bi-form-footer">
+
+            <p class="admin-help">
+                Your questions are answered using read-only database analytics.
+            </p>
+
+            <button
+                type="submit"
+                id="bi-ask-button"
+                class="admin-primary-button"
+            >
+                Ask LocalStay AI
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="admin-bi-examples">
+
+        <p><strong>Try asking:</strong></p>
+
+        <button type="button" class="admin-bi-example"
+            data-question="How many bookings are in each status?">
+            Booking status summary
+        </button>
+
+        <button type="button" class="admin-bi-example"
+            data-question="What is the total value of confirmed bookings?">
+            Confirmed booking value
+        </button>
+
+        <button type="button" class="admin-bi-example"
+            data-question="Which cities have the most confirmed bookings?">
+            Top destinations
+        </button>
+
+        <button type="button" class="admin-bi-example"
+            data-question="Which hosts manage the most properties?">
+            Host performance
+        </button>
+
+        <button type="button" class="admin-bi-example"
+            data-question="How many property evidence submissions are pending?">
+            StayTrust overview
+        </button>
+
+    </div>
+
+    <p
+        id="bi-message"
+        class="admin-message"
+        role="status"
+        aria-live="polite"
+    ></p>
+
+    <section
+        id="bi-result-panel"
+        class="admin-bi-result"
+        aria-live="polite"
+        hidden
+    >
+
+        <div class="admin-bi-result-heading">
+
+            <div>
+                <p class="eyebrow">LOCALSTAY AI RESPONSE</p>
+                <h3 id="bi-result-title">
+                    Business Intelligence Results
+                </h3>
+            </div>
+
+            <span class="admin-status-badge">
+                READ ONLY
+            </span>
+
+        </div>
+
+        <div
+            id="bi-result-answer"
+            class="admin-bi-answer"
+        ></div>
+
+        <div class="admin-bi-data-section">
+            <h4>Database results</h4>
+            <div id="bi-result-data"></div>
+        </div>
+
+        <div class="admin-bi-data-section">
+            <h4>Data sources</h4>
+            <p id="bi-result-sources"></p>
+        </div>
+
+        <div class="admin-bi-data-section">
+            <h4>Analytical limitations</h4>
+            <ul id="bi-result-limitations"></ul>
+        </div>
+
+    </section>
+
+</section>
+<!-- ========================================
+     PRIVATE EVIDENCE PREVIEW MODAL
+     ======================================== -->
+
+<div
+    id="admin-evidence-modal"
+    class="admin-evidence-modal"
+    hidden
+>
+
+    <div
+        class="admin-evidence-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="admin-evidence-modal-title"
+    >
+
+        <div class="admin-evidence-modal-heading">
+
+            <div>
+                <p class="eyebrow">PRIVATE DOCUMENT</p>
+
+                <h3 id="admin-evidence-modal-title">
+                    Evidence preview
+                </h3>
+            </div>
+
+            <button
+                type="button"
+                id="close-evidence-modal"
+                class="admin-secondary-button"
+            >
+                Close
+            </button>
+
+        </div>
+
+        <p
+            id="admin-evidence-modal-info"
+            class="admin-help"
+        ></p>
+
+        <div id="admin-evidence-preview">
+
+        </div>
+
+        <a
+            id="admin-evidence-download"
+            class="admin-primary-button admin-evidence-download"
+            href="#"
+            download
+        >
+            Download evidence
+        </a>
+
+    </div>
+
+</div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <a href="index.html" class="brand">
+            LocalStay<span>.</span>
+        </a>
+
+        <p>Trust. Transparency. Better stays.</p>
+
+        <p class="copyright">
+            © 2026 LocalStay. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="admin-dashboard.js" defer></script>
+
+</body>
+
+</html>

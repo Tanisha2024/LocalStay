@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Ask LocalStay AI Concierge about properties, amenities, rooms and availability."
+    >
+
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="concierge.css?v=1">
+
+    <title>AI Concierge | LocalStay</title>
+</head>
+
+<body>
+
+    <!-- WEBSITE NAVIGATION -->
+
+    <header class="site-header" id="top">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+
+            <a href="index.html#stays">Explore stays</a>
+
+            <a href="staymatch.html">StayMatch AI</a>
+
+            <a href="compare.html">Compare stays</a>
+
+            <a href="index.html#why-localstay">Why LocalStay</a>
+
+            <a href="concierge.html" aria-current="page">
+                AI Concierge
+            </a>
+
+        </nav>
+
+        <a class="nav-cta" href="index.html#stays">
+            Find a stay
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- CONCIERGE INTRODUCTION -->
+
+        <section
+            class="concierge-section"
+            id="ai-concierge"
+            aria-labelledby="concierge-title"
+        >
+
+            <div class="concierge-inner">
+
+                <div class="concierge-heading">
+
+                    <p class="eyebrow">
+                        YOUR PERSONAL LOCALSTAY ASSISTANT
+                    </p>
+
+                    <h2 id="concierge-title">
+                        A little help planning your stay.
+                    </h2>
+
+                    <p>
+                        Ask questions about properties, amenities,
+                        room details and booking policies.
+                        Get answers grounded in LocalStay listing information.
+                    </p>
+
+                </div>
+
+
+                <!-- CHAT INTERFACE -->
+
+                <div class="concierge-chat-card">
+
+                    <div class="concierge-chat-header">
+
+                        <div class="concierge-avatar">
+                            ✦
+                        </div>
+
+                        <div class="concierge-chat-identity">
+
+                            <h3>LocalStay AI Concierge</h3>
+
+                            <p>
+                                Your stay information assistant
+                            </p>
+
+                        </div>
+
+                        <span class="concierge-status">
+                            <span class="concierge-status-dot"></span>
+                            Online
+                        </span>
+
+                    </div>
+
+
+                    <!-- CONVERSATION MESSAGES -->
+
+                    <div
+                        id="concierge-messages"
+                        class="concierge-messages"
+                        aria-live="polite"
+                        aria-relevant="additions"
+                    >
+
+                        <article class="concierge-message assistant-message">
+
+                            <div class="concierge-message-avatar">
+                                ✦
+                            </div>
+
+                            <div class="concierge-message-content">
+
+                                <p class="concierge-message-name">
+                                    LocalStay Concierge
+                                </p>
+
+                                <p class="concierge-message-text">
+                                    Hi! Welcome to LocalStay.
+
+                                    I'm here to help you explore our stays.
+                                    Ask me about amenities, room details,
+                                    property information or cancellation policies.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- QUESTION INPUT -->
+
+                    <form id="concierge-form">
+
+                        <label for="concierge-question">
+                            What would you like to know?
+                        </label>
+
+                        <div class="concierge-compose">
+
+                            <textarea
+                                id="concierge-question"
+                                name="question"
+                                rows="2"
+                                minlength="2"
+                                maxlength="1200"
+                                required
+                                placeholder="Example: Does Casa Sol have a private pool?"
+                            ></textarea>
+
+                            <button
+                                type="submit"
+                                id="concierge-submit"
+                                class="concierge-submit"
+                            >
+                                Send
+                                <span aria-hidden="true">➤</span>
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <!-- CHAT STATUS -->
+
+                    <p
+                        id="concierge-status"
+                        class="concierge-status-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+
+                    <!-- LIVE AVAILABILITY CHECKER -->
+
+                    <div class="concierge-availability">
+
+                        <h3>Check live room availability</h3>
+
+                        <p>
+                            Choose your stay dates to see which rooms are available.
+                        </p>
+
+                        <form id="concierge-availability-form">
+
+                            <div class="concierge-availability-grid">
+
+                                <div>
+
+                                    <label for="concierge-property">
+                                        Property
+                                    </label>
+
+                                    <select id="concierge-property" required>
+
+                                        <option value="">
+                                            Loading properties...
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div>
+
+                                    <label for="concierge-check-in">
+                                        Check-in
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="concierge-check-in"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div>
+
+                                    <label for="concierge-check-out">
+                                        Check-out
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="concierge-check-out"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div>
+
+                                    <label for="concierge-guests">
+                                        Guests
+                                    </label>
+
+                                    <select id="concierge-guests">
+
+                                        <option value="1">1 guest</option>
+                                        <option value="2" selected>2 guests</option>
+                                        <option value="3">3 guests</option>
+                                        <option value="4">4 guests</option>
+                                        <option value="5">5 guests</option>
+                                        <option value="6">6 guests</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                id="concierge-availability-submit"
+                            >
+                                Check availability
+                            </button>
+
+                        </form>
+
+
+                        <div
+                            id="concierge-availability-results"
+                            role="status"
+                            aria-live="polite"
+                        ></div>
+
+                    </div>
+
+
+                    <p class="concierge-disclaimer">
+                        Answers are based on available LocalStay property records.
+                        Please use the availability checker to confirm live room availability.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- WEBSITE FOOTER -->
+
+    <footer class="site-footer">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <p>Find your place away from home.</p>
+
+        <p class="copyright">
+            © 2026 LocalStay. Demo project for educational purposes.
+        </p>
+
+    </footer>
+
+
+    <!-- CONCIERGE JAVASCRIPT -->
+
+    <script src="concierge.js" defer></script>
+
+</body>
+
+</html>

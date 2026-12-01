@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings | LocalStay</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="guest-bookings.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a href="index.html" class="brand">
+            LocalStay<span>.</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="booking.html">Book a stay</a>
+            <a href="index.html">Explore stays</a>
+        </nav>
+
+        <button id="guest-logout" class="nav-cta" hidden>
+            Logout
+        </button>
+
+    </header>
+
+
+    <main class="guest-bookings-page">
+
+        <section class="guest-bookings-heading">
+
+            <p class="eyebrow">YOUR LOCALSTAY ACCOUNT</p>
+
+            <h1>Your stays, all in one place.</h1>
+
+            <p>
+                View your reservations, track booking status
+                and keep your travel details handy.
+            </p>
+
+        </section>
+
+
+        <!-- GUEST LOGIN -->
+
+        <section id="guest-login-panel" class="guest-panel">
+
+            <h2>Guest login</h2>
+
+            <p class="guest-help">
+                Log in to access your personal booking history.
+            </p>
+
+            <form id="guest-login-form">
+
+                <div class="guest-field">
+
+                    <label for="guest-login-email">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="guest-login-email"
+                        required
+                        autocomplete="username"
+                        placeholder="Enter your email"
+                    >
+
+                </div>
+
+                <div class="guest-field">
+
+                    <label for="guest-login-password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="guest-login-password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="Enter your password"
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="guest-login-button"
+                    class="guest-primary-button"
+                >
+                    Log in
+                </button>
+
+            </form>
+
+            <p id="guest-login-message"
+               class="guest-message"
+               role="status">
+            </p>
+
+        </section>
+
+
+        <!-- GUEST DASHBOARD -->
+
+        <section id="guest-dashboard" hidden>
+
+            <div class="guest-welcome">
+
+                <div>
+                    <p class="eyebrow">MY ACCOUNT</p>
+
+                    <h2 id="guest-welcome-name">
+                        Welcome!
+                    </h2>
+
+                    <p id="guest-account-email"
+                       class="guest-help">
+                    </p>
+                </div>
+
+                <a href="booking.html"
+                   class="guest-book-link">
+                    + Book another stay
+                </a>
+
+            </div>
+
+
+            <section class="guest-panel">
+
+                <div class="guest-section-heading">
+
+                    <div>
+                        <p class="eyebrow">YOUR TRAVEL HISTORY</p>
+                        <h2>My Bookings</h2>
+                    </div>
+
+                    <span id="guest-booking-count"
+                          class="guest-count">
+                        0 bookings
+                    </span>
+
+                </div>
+
+
+                <div id="guest-bookings-list"
+                     class="guest-bookings-grid">
+
+                    <p>Loading your reservations...</p>
+
+                </div>
+
+                <p id="guest-bookings-message"
+                   class="guest-message"
+                   role="status">
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <a href="index.html" class="brand">
+            LocalStay<span>.</span>
+        </a>
+
+        <p>Find your place away from home.</p>
+
+        <p class="copyright">
+            © 2026 LocalStay. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="guest-bookings.js" defer></script>
+
+</body>
+
+</html>

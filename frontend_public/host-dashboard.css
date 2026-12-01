@@ -1,0 +1,1036 @@
+
+/* ========================================
+   LOCALSTAY HOST DASHBOARD
+   ======================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+.host-dashboard-page {
+    width: min(1100px, 92%);
+    margin: 50px auto 80px;
+}
+
+.host-heading {
+    margin-bottom: 35px;
+}
+
+.host-heading h1 {
+    color: #183f35;
+    font-size: clamp(30px, 5vw, 44px);
+    margin: 8px 0 12px;
+}
+
+.host-heading > p:last-child {
+    color: #68756d;
+}
+
+.host-panel {
+    background: #ffffff;
+    border: 1px solid #e5e7df;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.host-panel h2 {
+    color: #183f35;
+    margin: 0 0 12px;
+}
+
+.host-help {
+    color: #68756d;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.host-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.host-form-field label,
+.host-panel > label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #263b32;
+}
+
+.host-form-field input,
+.host-panel select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d9ded7;
+    border-radius: 9px;
+    background: #faf8f2;
+    color: #263b32;
+    font: inherit;
+}
+
+#login-form {
+    display: grid;
+    gap: 18px;
+    max-width: 480px;
+}
+
+.host-primary-button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 22px;
+    background: #183f35;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.host-primary-button:hover {
+    background: #285b4d;
+}
+
+.host-primary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.host-message {
+    min-height: 20px;
+    color: #52675b;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.host-welcome-row {
+    margin-bottom: 25px;
+}
+
+.host-welcome-row h2 {
+    color: #183f35;
+    font-size: 27px;
+    margin: 5px 0;
+}
+
+.host-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.host-section-heading h2 {
+    margin-bottom: 0;
+}
+
+.host-count {
+    background: #f0b99c;
+    color: #183f35;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.host-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.host-rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.host-room-card {
+    border: 1px solid #e5e7df;
+    background: #faf8f2;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.host-room-card h3 {
+    color: #183f35;
+    margin: 0 0 8px;
+}
+
+.host-room-card p {
+    color: #68756d;
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.host-room-price {
+    color: #183f35 !important;
+    font-size: 20px !important;
+    font-weight: 700;
+    margin: 15px 0 !important;
+}
+
+.host-room-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e0eee4;
+    color: #245a39;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.host-room-status.inactive {
+    background: #f5e5dc;
+    color: #8d4832;
+}
+
+.host-room-card button {
+    margin-top: 12px;
+}
+
+.host-edit-form {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7df;
+}
+
+.host-edit-form label {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    color: #263b32;
+}
+
+.host-edit-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d9ded7;
+    border-radius: 8px;
+    background: #ffffff;
+    font: inherit;
+}
+
+.host-edit-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.host-secondary-button {
+    border: 1px solid #183f35 !important;
+    background: transparent !important;
+    color: #183f35 !important;
+}
+
+@media (max-width: 700px) {
+    .host-dashboard-page {
+        margin-top: 30px;
+    }
+
+    .host-panel {
+        padding: 20px;
+    }
+
+    .host-form-grid,
+    .host-rooms-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .host-section-heading {
+        align-items: flex-start;
+    }
+}
+
+/* ========================================
+   HOST BOOKING MANAGEMENT
+   ======================================== */
+
+.host-bookings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.host-booking-card {
+    padding: 20px;
+    border: 1px solid #e5e7df;
+    border-radius: 14px;
+    background: #faf8f2;
+}
+
+.host-booking-card h3 {
+    color: #183f35;
+    margin: 0 0 12px;
+}
+
+.host-booking-card p {
+    color: #68756d;
+    font-size: 13px;
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+
+.host-booking-reference {
+    font-size: 12px !important;
+    color: #9a725b !important;
+    font-weight: 600;
+}
+
+.host-booking-total {
+    color: #183f35 !important;
+    font-size: 21px !important;
+    font-weight: 700;
+    margin-top: 16px !important;
+}
+
+.host-booking-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #f5e7c9;
+    color: #805c1d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.host-booking-status.confirmed {
+    background: #e0eee4;
+    color: #245a39;
+}
+
+.host-booking-status.rejected,
+.host-booking-status.cancelled {
+    background: #f5e5dc;
+    color: #8d4832;
+}
+
+.host-booking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.host-booking-actions button {
+    margin-top: 0;
+}
+
+@media (max-width: 700px) {
+    .host-bookings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   STAYTRUST HOST VERIFICATION CENTRE
+   ======================================== */
+
+.staytrust-subheading {
+    color: #183f35;
+    margin: 25px 0 15px;
+}
+
+.staytrust-status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0 30px;
+}
+
+.staytrust-status-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    background: #faf8f2;
+    border: 1px solid #e5e7df;
+    border-radius: 12px;
+}
+
+.staytrust-status-card span {
+    color: #68756d;
+    font-size: 13px;
+}
+
+.staytrust-status-card strong {
+    width: fit-content;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #e9e9e3;
+    color: #555b52;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.staytrust-status-card strong.verified {
+    background: #e0eee4;
+    color: #245a39;
+}
+
+.staytrust-status-card strong.pending {
+    background: #f5e7c9;
+    color: #805c1d;
+}
+
+.staytrust-status-card strong.rejected {
+    background: #f5e5dc;
+    color: #8d4832;
+}
+
+.staytrust-status-card strong.not_reviewed {
+    background: #e9e9e3;
+    color: #555b52;
+}
+
+.staytrust-upload-area {
+    padding: 22px;
+    margin: 25px 0;
+    border: 1px solid #e5e7df;
+    border-radius: 14px;
+    background: #faf8f2;
+}
+
+.staytrust-upload-area h3,
+.staytrust-history-area h3 {
+    color: #183f35;
+    margin-top: 0;
+}
+
+#host-evidence-file {
+    width: 100%;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #d9ded7;
+    border-radius: 9px;
+    font: inherit;
+}
+
+.staytrust-upload-area .host-form-field select {
+    width: 100%;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #d9ded7;
+    border-radius: 9px;
+    color: #263b32;
+    font: inherit;
+}
+
+.staytrust-history-area {
+    border-top: 1px solid #e5e7df;
+    padding-top: 25px;
+    margin-top: 25px;
+}
+
+.staytrust-evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.staytrust-evidence-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #e5e7df;
+    border-radius: 12px;
+    background: #faf8f2;
+}
+
+.staytrust-evidence-card h4 {
+    color: #183f35;
+    margin: 0 0 12px;
+}
+
+.staytrust-evidence-card p {
+    color: #68756d;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.staytrust-history-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.staytrust-history-status.pending {
+    background: #f5e7c9;
+    color: #805c1d;
+}
+
+.staytrust-history-status.verified {
+    background: #e0eee4;
+    color: #245a39;
+}
+
+.staytrust-history-status.rejected {
+    background: #f5e5dc;
+    color: #8d4832;
+}
+
+.staytrust-review-note {
+    border-left: 3px solid #f0b99c;
+    padding: 10px 12px;
+    margin-top: 12px;
+    background: #ffffff;
+    border-radius: 5px;
+}
+
+.staytrust-history-area .host-section-heading {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+
+    .staytrust-status-grid,
+    .staytrust-evidence-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .staytrust-upload-area {
+        padding: 16px;
+    }
+
+}
+
+/* ========================================
+   STAYTRUST VERIFICATION
+======================================== */
+
+#staytrust-section {
+    margin: 30px 0;
+    padding: 25px;
+    background: #faf8f2;
+    border: 1px solid #d9e1d9;
+    border-radius: 14px;
+}
+
+#staytrust-section h2,
+#staytrust-section h3 {
+    color: #183f35;
+}
+
+#staytrust-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 500px;
+}
+
+#staytrust-section input,
+#staytrust-section select {
+    padding: 11px;
+    border: 1px solid #cbd5cc;
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+}
+
+#staytrust-section button {
+    width: fit-content;
+}
+
+#staytrust-statuses p {
+    margin: 10px 0;
+}
+
+.staytrust-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #eee;
+    font-size: 0.9rem;
+}
+
+.staytrust-status.verified {
+    background: #dcefe2;
+    color: #183f35;
+}
+
+.staytrust-status.pending {
+    background: #fff0d5;
+    color: #79551b;
+}
+
+.staytrust-status.rejected {
+    background: #f9dddd;
+    color: #8b2929;
+}
+
+.staytrust-evidence-card {
+    margin: 12px 0;
+    padding: 15px;
+    background: white;
+    border: 1px solid #e1e5df;
+    border-radius: 10px;
+}
+
+.staytrust-evidence-card h4 {
+    color: #183f35;
+    margin-top: 0;
+}
+
+#evidence-upload-message {
+    color: #183f35;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   ADD PROPERTY FORM
+======================================== */
+
+#add-property-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#add-property-form h3 {
+    color: #183f35;
+    margin: 12px 0 0;
+}
+
+.host-form-field-full {
+    grid-column: 1 / -1;
+}
+
+.host-form-field textarea {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    padding: 13px;
+    border: 1px solid #d9ded7;
+    border-radius: 9px;
+    background: #faf8f2;
+    color: #263b32;
+    font: inherit;
+}
+
+.host-form-field input:focus,
+.host-form-field select:focus,
+.host-form-field textarea:focus {
+    outline: 2px solid #b9d2c1;
+    border-color: #183f35;
+}
+
+.host-form-grid {
+    margin-bottom: 8px;
+}
+
+/* Amenities */
+
+.host-amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.host-amenity-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px;
+    border: 1px solid #e5e7df;
+    border-radius: 9px;
+    background: #faf8f2;
+    color: #263b32;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.host-amenity-option input {
+    width: auto;
+    margin: 0;
+    accent-color: #183f35;
+}
+
+.host-amenity-option:hover {
+    border-color: #183f35;
+}
+
+/* Submission message */
+
+#add-property-message {
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+    .host-amenities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ========================================
+   LOCALSTAY AI HOST COPILOT
+   ======================================== */
+
+#host-copilot-section {
+    border: 1px solid #e4e5d9;
+    background:
+        linear-gradient(135deg, #ffffff, #faf8f2);
+}
+
+#host-copilot-section .host-section-heading {
+    align-items: center;
+}
+
+#host-copilot-section .eyebrow {
+    color: #a36d50;
+}
+
+#host-copilot-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#host-copilot-form select,
+#host-copilot-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d9ded7;
+    border-radius: 9px;
+    background: #faf8f2;
+    color: #263b32;
+    font: inherit;
+}
+
+#host-copilot-form textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+#host-copilot-form select:focus,
+#host-copilot-form textarea:focus {
+    outline: 2px solid #f0b99c;
+    border-color: #183f35;
+}
+
+#host-copilot-form [hidden] {
+    display: none !important;
+}
+
+#copilot-generate-button {
+    align-self: flex-start;
+    min-width: 210px;
+    margin-top: 0;
+}
+
+#copilot-message {
+    line-height: 1.6;
+}
+
+/* Generated result panel */
+
+.host-copilot-result {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid #e5e7df;
+    border-radius: 15px;
+    background: #faf8f2;
+}
+
+.host-copilot-result[hidden] {
+    display: none !important;
+}
+
+.host-copilot-result-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.host-copilot-result-heading h3 {
+    margin: 5px 0;
+    color: #183f35;
+    font-size: 20px;
+}
+
+.host-secondary-action {
+    padding: 10px 15px;
+    border: 1px solid #183f35;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #183f35;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.host-secondary-action:hover {
+    background: #183f35;
+    color: #ffffff;
+}
+
+.host-secondary-action:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Generated AI text */
+
+.host-copilot-result-text {
+    margin: 0;
+    padding: 20px;
+    border-radius: 11px;
+    background: #ffffff;
+    border: 1px solid #e5e7df;
+    color: #263b32;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Missing listing information */
+
+#copilot-missing-section {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid #ead7c8;
+    border-radius: 11px;
+    background: #fff8f1;
+}
+
+#copilot-missing-section h4 {
+    margin: 0 0 12px;
+    color: #183f35;
+}
+
+#copilot-missing-list {
+    margin: 0;
+    padding-left: 22px;
+    color: #59675e;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Host control disclaimer */
+
+.host-copilot-note {
+    margin: 18px 0 0;
+    color: #777f78;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+    .host-copilot-result {
+        padding: 17px;
+    }
+
+    .host-copilot-result-heading {
+        align-items: flex-start;
+    }
+
+    #copilot-generate-button {
+        width: 100%;
+    }
+
+    .host-copilot-result-text {
+        padding: 15px;
+        font-size: 13px;
+    }
+
+}
+
+/* =====================================
+   SMARTPRICE AI
+===================================== */
+
+.smartprice-section {
+    margin-top: 28px;
+}
+
+.smartprice-section .section-heading {
+    margin-bottom: 20px;
+}
+
+.smartprice-section .section-heading h2 {
+    color: #183f35;
+    margin-bottom: 8px;
+}
+
+.smartprice-section .section-heading p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.smartprice-action {
+    margin-bottom: 20px;
+}
+
+.smartprice-action button {
+    background: #183f35;
+    color: #faf8f2;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.smartprice-action button:hover {
+    background: #245648;
+}
+
+.smartprice-message {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+#smartprice-result-panel[hidden] {
+    display: none !important;
+}
+
+.smartprice-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.smartprice-metric {
+    background: #faf8f2;
+    border: 1px solid #e8e3d8;
+    border-radius: 10px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.smartprice-metric span {
+    display: block;
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.smartprice-metric strong {
+    display: block;
+    color: #183f35;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.smartprice-market,
+.smartprice-suggestion,
+.smartprice-explanation,
+.smartprice-comparables,
+.smartprice-limitations {
+    background: #fff;
+    border: 1px solid #e8e3d8;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 18px;
+}
+
+.smartprice-section h3 {
+    color: #183f35;
+    font-size: 17px;
+    margin: 0 0 14px;
+}
+
+.smartprice-market > p,
+.smartprice-explanation p,
+.smartprice-suggestion p {
+    color: #555;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+.smartprice-market > p strong {
+    color: #183f35;
+}
+
+.smartprice-suggestion {
+    background: #faf8f2;
+    border-left: 4px solid #f0b99c;
+}
+
+.smartprice-suggestion p {
+    font-weight: 600;
+    color: #183f35;
+}
+
+.smartprice-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.smartprice-table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.smartprice-table-wrapper th,
+.smartprice-table-wrapper td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #eee9df;
+    font-size: 13px;
+}
+
+.smartprice-table-wrapper th {
+    color: #183f35;
+    background: #faf8f2;
+    font-weight: 600;
+}
+
+.smartprice-table-wrapper td {
+    color: #555;
+}
+
+.smartprice-limitations ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.smartprice-limitations li {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 5px;
+}
+
+@media (max-width: 650px) {
+    .smartprice-overview {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .smartprice-market,
+    .smartprice-suggestion,
+    .smartprice-explanation,
+    .smartprice-comparables,
+    .smartprice-limitations {
+        padding: 15px;
+    }
+
+    .smartprice-action button {
+        width: 100%;
+    }
+}

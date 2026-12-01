@@ -1,0 +1,1092 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Manage your LocalStay properties and rooms.">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="host-dashboard.css">
+
+    <title>Host Dashboard | LocalStay</title>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html#stays">Explore stays</a>
+            <a href="index.html#why-localstay">Why LocalStay</a>
+        </nav>
+
+        <button
+            id="logout-button"
+            class="nav-cta"
+            type="button"
+            hidden
+        >
+            Logout
+        </button>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="host-dashboard-page">
+
+        <section class="host-heading">
+            <p class="eyebrow">LOCALSTAY HOST SPACE</p>
+
+            <h1>Manage your properties.</h1>
+
+            <p>
+                Manage your rooms, pricing and accommodation inventory
+                from one place.
+            </p>
+        </section>
+
+
+        <!-- LOGIN SECTION -->
+        <section id="login-panel" class="host-panel">
+
+            <h2>Host login</h2>
+
+            <p class="host-help">
+                Log in using your registered property owner account.
+            </p>
+
+            <form id="login-form">
+
+                <div class="host-form-field">
+                    <label for="host-email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="host-email"
+                        required
+                        autocomplete="username"
+                        placeholder="Enter your email"
+                    >
+                </div>
+
+                <div class="host-form-field">
+                    <label for="host-password">Password</label>
+
+                    <input
+                        type="password"
+                        id="host-password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="Enter your password"
+                    >
+                </div>
+
+                <button type="submit" class="host-primary-button">
+                    Log in
+                </button>
+
+            </form>
+
+            <p id="login-message" class="host-message" role="status"></p>
+
+        </section>
+
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard-panel" hidden>
+
+            <div class="host-welcome-row">
+
+                <div>
+                    <p class="eyebrow">YOUR DASHBOARD</p>
+                    <h2 id="host-welcome">Welcome, Host</h2>
+                    <p id="host-email-display" class="host-help"></p>
+                </div>
+
+            </div>
+
+
+            <!-- PROPERTY SELECTOR -->
+            <section class="host-panel">
+
+                <h2>My properties</h2>
+
+                <label for="property-select">
+                    Select a property
+                </label>
+
+                <select id="property-select">
+                    <option value="">Loading properties...</option>
+                </select>
+
+                <p id="property-message" class="host-message"></p>
+
+            </section>
+
+<!-- ========================================
+     LOCALSTAY AI HOST COPILOT
+     ======================================== -->
+
+<section id="host-copilot-section" class="host-panel">
+
+    <div class="host-section-heading">
+
+        <div>
+            <p class="eyebrow">✦ YOUR AI LISTING ASSISTANT</p>
+            <h2>Host Copilot</h2>
+        </div>
+
+        <span class="host-count">AI powered</span>
+
+    </div>
+
+    <p class="host-help">
+        Improve your property listings, discover missing information
+        and draft helpful responses to guest enquiries.
+        You remain in control of every suggestion.
+    </p>
+
+
+    <!-- TASK SELECTION -->
+
+    <form id="host-copilot-form">
+
+        <div class="host-form-grid">
+
+            <div class="host-form-field">
+
+                <label for="copilot-task">
+                    What would you like help with?
+                </label>
+
+                <select id="copilot-task" required>
+
+                    <option value="title">
+                        Generate property titles
+                    </option>
+
+                    <option value="description">
+                        Improve property description
+                    </option>
+
+                    <option value="highlights">
+                        Generate property highlights
+                    </option>
+
+                    <option value="listing_check">
+                        Check listing completeness
+                    </option>
+
+                    <option value="guest_reply">
+                        Draft a guest reply
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- REPLY TONE -->
+
+            <div
+                class="host-form-field"
+                id="copilot-tone-field"
+                hidden
+            >
+
+                <label for="copilot-tone">
+                    Reply tone
+                </label>
+
+                <select id="copilot-tone">
+
+                    <option value="friendly">Friendly</option>
+
+                    <option value="professional">Professional</option>
+
+                    <option value="warm">Warm</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- GUEST MESSAGE -->
+
+        <div
+            class="host-form-field"
+            id="copilot-guest-message-field"
+            hidden
+        >
+
+            <label for="copilot-guest-message">
+                Guest enquiry
+            </label>
+
+            <textarea
+                id="copilot-guest-message"
+                rows="4"
+                maxlength="2000"
+                placeholder="Example: Does your property have a swimming pool? Can I check in early?"
+            ></textarea>
+
+            <p class="host-help">
+                Paste the guest's message. Copilot will draft
+                a response using your property's recorded information.
+            </p>
+
+        </div>
+
+
+        <!-- GENERATE BUTTON -->
+
+        <button
+            type="submit"
+            id="copilot-generate-button"
+            class="host-primary-button"
+        >
+            ✦ Generate AI suggestion
+        </button>
+
+    </form>
+
+
+    <!-- STATUS -->
+
+    <p
+        id="copilot-message"
+        class="host-message"
+        role="status"
+        aria-live="polite"
+    ></p>
+
+
+    <!-- AI OUTPUT -->
+
+    <div
+        id="copilot-result-panel"
+        class="host-copilot-result"
+        hidden
+    >
+
+        <div class="host-copilot-result-heading">
+
+            <div>
+                <p class="eyebrow">LOCALSTAY AI SUGGESTION</p>
+                <h3 id="copilot-result-title">
+                    Copilot result
+                </h3>
+            </div>
+
+            <button
+                type="button"
+                id="copilot-copy-button"
+                class="host-secondary-action"
+                hidden
+            >
+                Copy suggestion
+            </button>
+
+        </div>
+
+
+        <!-- GENERATED CONTENT -->
+
+        <pre
+            id="copilot-result-text"
+            class="host-copilot-result-text"
+        ></pre>
+
+
+        <!-- MISSING INFORMATION -->
+
+        <div
+            id="copilot-missing-section"
+            hidden
+        >
+
+            <h4>Information to review</h4>
+
+            <ul id="copilot-missing-list"></ul>
+
+        </div>
+
+
+        <p class="host-copilot-note">
+            AI-generated suggestions are drafts only.
+            Review all information before using it in your listing
+            or replying to a guest. Nothing is published automatically.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="dashboard-section smartprice-section" id="smartprice-section">
+    <div class="section-heading">
+        <div>
+            <h2>SmartPrice AI</h2>
+            <p>
+                Understand your property's pricing using comparable
+                approved listings. Your current price will not be changed.
+            </p>
+        </div>
+    </div>
+
+    <div class="smartprice-action">
+        <button
+            type="button"
+            id="smartprice-analyze-button"
+            class="primary-button"
+        >
+            Analyze nightly price
+        </button>
+
+        <p
+            id="smartprice-message"
+            class="smartprice-message"
+            role="status"
+            aria-live="polite"
+        ></p>
+    </div>
+
+    <div id="smartprice-result-panel" hidden>
+
+        <div class="smartprice-overview">
+            <div class="smartprice-metric">
+                <span>Current nightly rate</span>
+                <strong id="smartprice-current-rate">—</strong>
+            </div>
+
+            <div class="smartprice-metric">
+                <span>Cleaning fee</span>
+                <strong id="smartprice-cleaning-fee">—</strong>
+            </div>
+
+            <div class="smartprice-metric">
+                <span>Platform fee</span>
+                <strong id="smartprice-platform-fee">—</strong>
+            </div>
+        </div>
+
+        <div class="smartprice-market">
+            <h3>Market comparison</h3>
+
+            <p>
+                Comparison scope:
+                <strong id="smartprice-comparison-scope">—</strong>
+            </p>
+
+            <p>
+                Same-type properties:
+                <strong id="smartprice-same-type-count">—</strong>
+            </p>
+
+            <p>
+                Total reference listings:
+                <strong id="smartprice-comparable-count">—</strong>
+            </p>
+
+            <div class="smartprice-overview">
+                <div class="smartprice-metric">
+                    <span>Market minimum</span>
+                    <strong id="smartprice-market-min">—</strong>
+                </div>
+
+                <div class="smartprice-metric">
+                    <span>Market median</span>
+                    <strong id="smartprice-market-median">—</strong>
+                </div>
+
+                <div class="smartprice-metric">
+                    <span>Market maximum</span>
+                    <strong id="smartprice-market-max">—</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="smartprice-suggestion">
+            <h3>Suggested nightly price range</h3>
+            <p id="smartprice-suggestion">—</p>
+        </div>
+
+        <div class="smartprice-explanation">
+            <h3>Pricing explanation</h3>
+            <p id="smartprice-explanation">—</p>
+        </div>
+
+        <div class="smartprice-comparables">
+            <h3>Comparable listings</h3>
+
+            <div class="smartprice-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Property</th>
+                            <th>City</th>
+                            <th>Property type</th>
+                            <th>Guests</th>
+                            <th>Bedrooms</th>
+                            <th>Nightly rate</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="smartprice-comparables-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="smartprice-limitations">
+            <h3>Important limitations</h3>
+            <ul id="smartprice-limitations"></ul>
+        </div>
+
+    </div>
+</section>
+
+
+            <!-- ========================================
+     HOST BOOKING MANAGEMENT
+     ======================================== -->
+
+<section class="host-panel">
+
+    <div class="host-section-heading">
+        <div>
+            <p class="eyebrow">GUEST RESERVATIONS</p>
+            <h2>Booking management</h2>
+        </div>
+
+        <span id="booking-count" class="host-count">
+            0 bookings
+        </span>
+    </div>
+
+    <p class="host-help">
+        Review guest requests and manage reservations
+        across your properties.
+    </p>
+
+    <div id="bookings-list" class="host-bookings-grid">
+        <p>Loading booking requests...</p>
+    </div>
+
+    <p id="bookings-message"
+       class="host-message"
+       role="status">
+    </p>
+
+</section>
+
+
+<!-- ========================================
+     ADD NEW PROPERTY
+======================================== -->
+
+        <section id="add-property-section" class="host-panel">
+
+        <h2>List a New Property</h2>
+
+        <p class="host-help">
+            Add your accommodation to LocalStay.
+            Your listing will be reviewed by the admin team before becoming publicly available.
+        </p>
+
+        <form id="add-property-form">
+
+        <h3>Property Information</h3>
+
+        <div class="host-form-grid">
+
+            <div class="host-form-field">
+                <label for="new-property-name">Property name *</label>
+                <input type="text" id="new-property-name"
+                    name="name" minlength="3" maxlength="200" required>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-property-type">Property type *</label>
+                <select id="new-property-type" name="property_type" required>
+                    <option value="">Select property type</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="Boutique Stay">Boutique Stay</option>
+                    <option value="Cabin">Cabin</option>
+                    <option value="Cottage">Cottage</option>
+                    <option value="Guesthouse">Guesthouse</option>
+                    <option value="Homestay">Homestay</option>
+                    <option value="Houseboat">Houseboat</option>
+                    <option value="Resort">Resort</option>
+                    <option value="Villa">Villa</option>
+                </select>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-property-city">City *</label>
+                <input type="text" id="new-property-city"
+                    name="city" required>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-property-state">State *</label>
+                <input type="text" id="new-property-state"
+                    name="state" required>
+            </div>
+
+            <div class="host-form-field host-form-field-full">
+                <label for="new-property-locality">Locality / Area *</label>
+                <input type="text" id="new-property-locality"
+                    name="locality" required>
+            </div>
+
+            <div class="host-form-field host-form-field-full">
+                <label for="new-property-description">Property description *</label>
+                <textarea id="new-property-description"
+                    name="description" minlength="20"
+                    rows="4" required></textarea>
+            </div>
+
+            <div class="host-form-field host-form-field-full">
+                <label for="new-property-image">Property image URL (optional)</label>
+                <input type="url" id="new-property-image"
+                    name="image_url" placeholder="https://example.com/property.jpg">
+            </div>
+
+        </div>
+
+        <h3>Pricing and Capacity</h3>
+
+        <div class="host-form-grid">
+
+            <div class="host-form-field">
+                <label for="new-property-price">Nightly price (₹) *</label>
+                <input type="number" id="new-property-price"
+                    name="price_per_night" min="0.01"
+                    step="0.01" required>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-property-cleaning">Cleaning fee (₹)</label>
+                <input type="number" id="new-property-cleaning"
+                    name="cleaning_fee" min="0"
+                    step="0.01" value="0">
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-property-platform">Platform fee (₹)</label>
+                <input type="number" id="new-property-platform"
+                    name="platform_fee" min="0"
+                    step="0.01" value="0">
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-property-guests">Maximum guests *</label>
+                <input type="number" id="new-property-guests"
+                    name="max_guests" min="1"
+                    max="50" required>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-property-bedrooms">Bedrooms *</label>
+                <input type="number" id="new-property-bedrooms"
+                    name="bedrooms" min="0"
+                    max="50" required>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-property-bathrooms">Bathrooms *</label>
+                <input type="number" id="new-property-bathrooms"
+                    name="bathrooms" min="0"
+                    max="50" required>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-property-checkin">Check-in time *</label>
+                <input type="time" id="new-property-checkin"
+                    name="check_in_time" value="15:00" required>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-property-checkout">Check-out time *</label>
+                <input type="time" id="new-property-checkout"
+                    name="check_out_time" value="11:00" required>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-property-cancellation">Cancellation policy *</label>
+                <select id="new-property-cancellation"
+                    name="cancellation_policy" required>
+                    <option value="flexible">Flexible</option>
+                    <option value="moderate" selected>Moderate</option>
+                    <option value="strict">Strict</option>
+                </select>
+            </div>
+
+        </div>
+
+        <h3>Property Amenities</h3>
+
+        <p class="host-help">
+            Select all amenities available at your property.
+        </p>
+
+        <div class="host-amenities-grid">
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="1"> Wi-Fi
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="2"> Free parking
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="3"> Mountain view
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="4"> Kitchen
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="5"> Heating
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="6"> Private balcony
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="7"> Private pool
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="8"> Air conditioning
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="9"> Garden
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="10"> Breakfast
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="11"> Room service
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="12"> Swimming pool
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="13"> Restaurant
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="14"> Parking
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="15"> Balcony
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="16"> River view
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="17"> Desert view
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="18"> Cultural activities
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="19"> Backwater view
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="20"> Meals
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="21"> Private deck
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="22"> Plantation view
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="23"> Bonfire
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="24"> Tea garden view
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="25"> City access
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="26"> Lake view
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="27"> Nature view
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="28"> Heritage decor
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="29"> Workspace
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="30"> Elevator
+            </label>
+
+            <label class="host-amenity-option">
+                <input type="checkbox" name="amenity_ids" value="31"> Sea view
+            </label>
+
+        </div>
+
+        <h3>Accessibility Information</h3>
+
+        <p class="host-help">
+            Select Yes, No, or Unknown. Do not claim an accessibility
+            feature unless it is actually available.
+        </p>
+
+        <div class="host-form-grid">
+
+            <div class="host-form-field">
+                <label for="new-step-free">Step-free entrance</label>
+                <select id="new-step-free" name="step_free_entrance">
+                    <option value="unknown" selected>Unknown</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-lift">Lift available</label>
+                <select id="new-lift" name="lift_available">
+                    <option value="unknown" selected>Unknown</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-wheelchair-room">Wheelchair-accessible room</label>
+                <select id="new-wheelchair-room"
+                    name="wheelchair_accessible_room">
+                    <option value="unknown" selected>Unknown</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-accessible-bathroom">Accessible bathroom</label>
+                <select id="new-accessible-bathroom"
+                    name="accessible_bathroom">
+                    <option value="unknown" selected>Unknown</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="host-form-field">
+                <label for="new-accessible-parking">Accessible parking</label>
+                <select id="new-accessible-parking"
+                    name="accessible_parking">
+                    <option value="unknown" selected>Unknown</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit"
+            id="add-property-button"
+            class="host-primary-button">
+            Submit Property for Review
+        </button>
+
+        <p id="add-property-message" class="host-message"
+            aria-live="polite"></p>
+
+    </form>
+
+</section>
+
+
+
+<!-- ========================================
+     STAYTRUST VERIFICATION SECTION
+======================================== -->
+
+<section id="staytrust-section" class="host-section">
+
+    <h2>StayTrust Verification</h2>
+
+    <p>
+        Submit evidence to help verify your property.
+        The LocalStay admin team will review your submissions.
+    </p>
+
+    <h3>Verification status</h3>
+
+    <p id="staytrust-listing-status">
+        Select a property to view its status.
+    </p>
+
+    <div id="staytrust-statuses">
+        Select a property to view verification.
+    </div>
+
+    <hr>
+
+    <h3>Upload verification evidence</h3>
+
+    <form id="staytrust-upload-form">
+
+        <label for="evidence-type">
+            Evidence category
+        </label>
+
+        <select id="evidence-type" required>
+
+            <option value="">Select evidence type</option>
+
+            <option value="owner_identity">
+                Owner identity proof
+            </option>
+
+            <option value="contact">
+                Contact verification
+            </option>
+
+            <option value="address">
+                Property address proof
+            </option>
+
+            <option value="property_photo">
+                Property photos
+            </option>
+
+        </select>
+
+        <label for="evidence-file">
+            Choose file (PDF, JPEG, PNG or WEBP; maximum 5 MB)
+        </label>
+
+        <input
+            type="file"
+            id="evidence-file"
+            accept=".pdf,.jpg,.jpeg,.png,.webp"
+            required
+        >
+
+        <button
+            type="submit"
+            id="evidence-upload-button"
+            class="host-primary-button"
+        >
+            Upload evidence
+        </button>
+
+        <p id="evidence-upload-message"></p>
+
+    </form>
+
+    <hr>
+
+    <h3>Evidence submission history</h3>
+
+    <div id="evidence-history">
+        Select a property to view evidence history.
+    </div>
+
+</section>
+
+
+            <!-- ROOM INVENTORY -->
+            <section class="host-panel">
+
+                <div class="host-section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR ACCOMMODATION</p>
+                        <h2>Room inventory</h2>
+                    </div>
+
+                    <span id="room-count" class="host-count">
+                        0 rooms
+                    </span>
+                </div>
+
+                <div id="rooms-list" class="host-rooms-grid">
+
+                    <p>Select a property to view its rooms.</p>
+
+                </div>
+
+                <p id="rooms-message" class="host-message"></p>
+
+            </section>
+
+
+
+            <!-- ADD ROOM -->
+            <section class="host-panel">
+
+                <p class="eyebrow">GROW YOUR INVENTORY</p>
+
+                <h2>Add a new room</h2>
+
+                <p class="host-help">
+                    Add another independently bookable room to your property.
+                </p>
+
+                <form id="add-room-form">
+
+                    <div class="host-form-grid">
+
+                        <div class="host-form-field">
+                            <label for="room-name">Room name</label>
+
+                            <input
+                                id="room-name"
+                                type="text"
+                                maxlength="100"
+                                placeholder="Example: Deluxe Room 2"
+                                required
+                            >
+                        </div>
+
+                        <div class="host-form-field">
+                            <label for="room-type">Room type</label>
+
+                            <input
+                                id="room-type"
+                                type="text"
+                                maxlength="60"
+                                placeholder="Example: Deluxe"
+                                required
+                            >
+                        </div>
+
+                        <div class="host-form-field">
+                            <label for="room-guests">Maximum guests</label>
+
+                            <input
+                                id="room-guests"
+                                type="number"
+                                min="1"
+                                max="50"
+                                value="2"
+                                required
+                            >
+                        </div>
+
+                        <div class="host-form-field">
+                            <label for="room-price">Nightly rate (₹)</label>
+
+                            <input
+                                id="room-price"
+                                type="number"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="3500"
+                                required
+                            >
+                        </div>
+
+                        <div class="host-form-field">
+                            <label for="room-cleaning">Cleaning fee (₹)</label>
+
+                            <input
+                                id="room-cleaning"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                required
+                            >
+                        </div>
+
+                        <div class="host-form-field">
+                            <label for="room-platform">Platform fee (₹)</label>
+
+                            <input
+                                id="room-platform"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="add-room-button"
+                        class="host-primary-button"
+                    >
+                        Add room
+                    </button>
+
+                </form>
+
+                <p id="add-room-message" class="host-message" role="status"></p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <p>Find your place away from home.</p>
+
+        <p class="copyright">
+            © 2026 LocalStay. Demo project for educational purposes.
+        </p>
+
+    </footer>
+
+
+    <script src="host-dashboard.js" defer></script>
+
+</body>
+</html>

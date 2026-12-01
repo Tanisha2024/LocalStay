@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Manage your LocalStay properties and rooms.">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="host-dashboard.css">
+
+    <title>Host Dashboard | LocalStay</title>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html#stays">Explore stays</a>
+            <a href="index.html#why-localstay">Why LocalStay</a>
+        </nav>
+
+        <button
+            id="logout-button"
+            class="nav-cta"
+            type="button"
+            hidden
+        >
+            Logout
+        </button>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="host-dashboard-page">
+
+        <section class="host-heading">
+            <p class="eyebrow">LOCALSTAY HOST SPACE</p>
+
+            <h1>Manage your properties.</h1>
+
+            <p>
+                Manage your rooms, pricing and accommodation inventory
+                from one place.
+            </p>
+        </section>
+
+
+        <!-- LOGIN SECTION -->
+        <section id="login-panel" class="host-panel">
+
+            <h2>Host login</h2>
+
+            <p class="host-help">
+                Log in using your registered property owner account.
+            </p>
+
+            <form id="login-form">
+
+                <div class="host-form-field">
+                    <label for="host-email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="host-email"
+                        required
+                        autocomplete="username"
+                        placeholder="Enter your email"
+                    >
+                </div>
+
+                <div class="host-form-field">
+                    <label for="host-password">Password</label>
+
+                    <input
+                        type="password"
+                        id="host-password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="Enter your password"
+                    >
+                </div>
+
+                <button type="submit" class="host-primary-button">
+                    Log in
+                </button>
+
+            </form>
+
+            <p id="login-message" class="host-message" role="status"></p>
+
+        </section>
+
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard-panel" hidden>
+
+            <div class="host-welcome-row">
+
+                <div>
+                    <p class="eyebrow">YOUR DASHBOARD</p>
+                    <h2 id="host-welcome">Welcome, Host</h2>
+                    <p id="host-email-display" class="host-help"></p>
+                </div>
+
+            </div>
+
+
+            <!-- PROPERTY SELECTOR -->
+            <section class="host-panel">
+
+                <h2>My properties</h2>
+
+                <label for="property-select">
+                    Select a property
+                </label>
+
+                <select id="property-select">
+                    <option value="">Loading properties...</option>
+                </select>
+
+                <p id="property-message" class="host-message"></p>
+
+            </section>
+
+
+<!-- ========================================
+     STAYTRUST VERIFICATION SECTION
+======================================== -->
+
+<section id="staytrust-section" class="host-section">
+
+    <h2>StayTrust Verification</h2>
+
+    <p>
+        Submit evidence to help verify your property.
+        The LocalStay admin team will review your submissions.
+    </p>
+
+    <h3>Verification status</h3>
+
+    <p id="staytrust-listing-status">
+        Select a property to view its status.
+    </p>
+
+    <div id="staytrust-statuses">
+        Select a property to view verification.
+    </div>
+
+    <hr>
+
+    <h3>Upload verification evidence</h3>
+
+    <form id="staytrust-upload-form">
+
+        <label for="evidence-type">
+            Evidence category
+        </label>
+
+        <select id="evidence-type" required>
+
+            <option value="">Select evidence type</option>
+
+            <option value="owner_identity">
+                Owner identity proof
+            </option>
+
+            <option value="contact">
+                Contact verification
+            </option>
+
+            <option value="address">
+                Property address proof
+            </option>
+
+            <option value="property_photo">
+                Property photos
+            </option>
+
+        </select>
+
+        <label for="evidence-file">
+            Choose file (PDF, JPEG, PNG or WEBP; maximum 5 MB)
+        </label>
+
+        <input
+            type="file"
+            id="evidence-file"
+            accept=".pdf,.jpg,.jpeg,.png,.webp"
+            required
+        >
+
+        <button
+            type="submit"
+            id="evidence-upload-button"
+            class="host-primary-button"
+        >
+            Upload evidence
+        </button>
+
+        <p id="evidence-upload-message"></p>
+
+    </form>
+
+    <hr>
+
+    <h3>Evidence submission history</h3>
+
+    <div id="evidence-history">
+        Select a property to view evidence history.
+    </div>
+
+</section>
+
+
+            <!-- ROOM INVENTORY -->
+            <section class="host-panel">
+
+                <div class="host-section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR ACCOMMODATION</p>
+                        <h2>Room inventory</h2>
+                    </div>
+
+                    <span id="room-count" class="host-count">
+                        0 rooms
+                    </span>
+                </div>
+
+                <div id="rooms-list" class="host-rooms-grid">
+
+                    <p>Select a property to view its rooms.</p>
+
+                </div>
+
+                <p id="rooms-message" class="host-message"></p>
+
+            </section>
+
+
+<!-- ========================================
+     HOST BOOKING MANAGEMENT
+     ======================================== -->
+
+<section class="host-panel">
+
+    <div class="host-section-heading">
+        <div>
+            <p class="eyebrow">GUEST RESERVATIONS</p>
+            <h2>Booking management</h2>
+        </div>
+
+        <span id="booking-count" class="host-count">
+            0 bookings
+        </span>
+    </div>
+
+    <p class="host-help">
+        Review guest requests and manage reservations
+        across your properties.
+    </p>
+
+    <div id="bookings-list" class="host-bookings-grid">
+        <p>Loading booking requests...</p>
+    </div>
+
+    <p id="bookings-message"
+       class="host-message"
+       role="status">
+    </p>
+
+</section>
+
+            <!-- ADD ROOM -->
+            <section class="host-panel">
+
+                <p class="eyebrow">GROW YOUR INVENTORY</p>
+
+                <h2>Add a new room</h2>
+
+                <p class="host-help">
+                    Add another independently bookable room to your property.
+                </p>
+
+                <form id="add-room-form">
+
+                    <div class="host-form-grid">
+
+                        <div class="host-form-field">
+                            <label for="room-name">Room name</label>
+
+                            <input
+                                id="room-name"
+                                type="text"
+                                maxlength="100"
+                                placeholder="Example: Deluxe Room 2"
+                                required
+                            >
+                        </div>
+
+                        <div class="host-form-field">
+                            <label for="room-type">Room type</label>
+
+                            <input
+                                id="room-type"
+                                type="text"
+                                maxlength="60"
+                                placeholder="Example: Deluxe"
+                                required
+                            >
+                        </div>
+
+                        <div class="host-form-field">
+                            <label for="room-guests">Maximum guests</label>
+
+                            <input
+                                id="room-guests"
+                                type="number"
+                                min="1"
+                                max="50"
+                                value="2"
+                                required
+                            >
+                        </div>
+
+                        <div class="host-form-field">
+                            <label for="room-price">Nightly rate (₹)</label>
+
+                            <input
+                                id="room-price"
+                                type="number"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="3500"
+                                required
+                            >
+                        </div>
+
+                        <div class="host-form-field">
+                            <label for="room-cleaning">Cleaning fee (₹)</label>
+
+                            <input
+                                id="room-cleaning"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                required
+                            >
+                        </div>
+
+                        <div class="host-form-field">
+                            <label for="room-platform">Platform fee (₹)</label>
+
+                            <input
+                                id="room-platform"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="add-room-button"
+                        class="host-primary-button"
+                    >
+                        Add room
+                    </button>
+
+                </form>
+
+                <p id="add-room-message" class="host-message" role="status"></p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <a class="brand" href="index.html">
+            LocalStay<span>.</span>
+        </a>
+
+        <p>Find your place away from home.</p>
+
+        <p class="copyright">
+            © 2026 LocalStay. Demo project for educational purposes.
+        </p>
+
+    </footer>
+
+
+    <script src="host-dashboard.js" defer></script>
+
+</body>
+</html>
