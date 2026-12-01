@@ -377,5 +377,5 @@ Add screenshots of the Guest homepage, property details, booking flow, Host dash
 ---
 
 ## Author
-
+TANISHA PALMIA
 Developed as an academic full-stack project. See the repository history for implementation changes.
